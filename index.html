@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Геннадий Крисковец — Собрание стихов</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <button type="button" class="brand" id="goShelfBtn">
+        <span class="brand__title">Геннадий Крисковец</span>
+        <span class="brand__sub">Собрание стихов</span>
+      </button>
+      <nav class="cat-pills" id="categoryNav" aria-label="Категории"></nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Первый экран: книжная полка -->
+    <section id="shelfView" class="shelf-view">
+      <h1 class="page-title">Книжная полка</h1>
+      <p class="page-lead">Выберите книгу по смыслу, чтобы открыть оглавление и стихи.</p>
+      <div class="bookshelf" id="bookshelf"></div>
+    </section>
+
+    <!-- Второй экран: разворот книги -->
+    <section id="readerView" class="reader-view hidden" aria-live="polite">
+      <div class="reader-toolbar">
+        <button type="button" class="btn btn--ghost" id="backToShelfBtn">← На полку</button>
+        <div class="reader-counter" id="poemCounter"></div>
+        <div class="reader-nav">
+          <button type="button" class="btn" id="prevTopBtn">← Пред.</button>
+          <button type="button" class="btn" id="nextTopBtn">След. →</button>
+        </div>
+      </div>
+
+      <div class="book-spread">
+        <aside class="toc-panel">
+          <div class="toc-panel__title" id="tocCategoryTitle"></div>
+          <ul class="toc-list" id="tocList"></ul>
+        </aside>
+
+        <article class="poem-page" id="poemPage">
+          <div class="poem-page__meta" id="poemCategoryLabel"></div>
+          <h2 class="poem-page__title" id="poemTitle"></h2>
+          <div class="poem-page__body" id="poemBody"></div>
+          <div class="poem-page__author">Геннадий Крисковец</div>
+
+          <div class="poem-footer">
+            <button type="button" class="btn" id="prevBottomBtn">← Предыдущее</button>
+            <button type="button" class="btn btn--primary" id="nextBottomBtn">Следующее →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/poems.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
